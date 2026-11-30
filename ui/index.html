@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Build and verify static websites locally, or inspect and repair C code.">
+  <meta name="theme-color" content="#101113">
+  <title>Autonomous Web — Local Build Studio</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true"><defs>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5H5v5m7-5h7v5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v16M3 3c4-1 7 0 9 2 2-2 5-3 9-2v16c-4-1-7 0-9 2-2-2-5-3-9-2Z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v18h17M8 16v-4m5 4V7m5 9v-6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+  </defs></svg>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <header class="masthead">
+    <a class="brand" href="#build" aria-label="Autonomous Web home"><span class="brand-mark" aria-hidden="true">AW<span></span></span><span>AUTONOMOUS WEB<small>LOCAL BUILD STUDIO</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#build" data-view="build" class="nav-link active">Build</a>
+      <a href="#workspace" data-view="workspace" class="nav-link">Inspect</a>
+      <a href="#workflow" data-view="workflow" class="nav-link">Workflow</a>
+      <a href="#knowledge" data-view="knowledge" class="nav-link">Reference</a>
+      <a href="#evaluations" data-view="evaluations" class="nav-link">Benchmarks</a>
+      <a href="#guide" data-view="guide" class="nav-link">Guide</a>
+    </nav>
+    <span class="masthead-tag">LOCAL WORKSPACE</span>
+  </header>
+  <div class="app-shell">
+    <div class="topbar"><div class="breadcrumbs">Workbench<span>/</span><strong id="breadcrumb-current">Code review</strong></div><div class="topbar-right"><details class="history-menu"><summary>Recent reviews</summary><div class="history-dropdown"><p class="nav-label">REVIEW HISTORY</p><div id="recent-list"><p class="sidebar-empty">No saved reviews yet.</p></div></div></details><div class="local-status"><span class="status-dot" id="connection-dot"></span><span id="connection-label">Connecting</span></div></div></div>
+    <main id="main" tabindex="-1">
+      <section id="view-build" class="view active" aria-labelledby="builder-title">
+        <div class="page-heading"><div><h1 id="builder-title">Build a website.</h1><p>Turn a structured brief into a checked, downloadable static site.</p></div></div>
+        <div class="workflow-grid builder-grid">
+          <form id="builder-form" class="white-card builder-panel">
+            <h2>Site brief</h2>
+            <label class="field-label" for="site-brief">Content</label>
+            <p id="brief-help" class="muted">Enter the title on the first line and the introduction on the second. Add one to eight section lines, using <code>Heading | Description</code>.</p>
+            <textarea id="site-brief" aria-describedby="brief-help" maxlength="6000" rows="9" required>Northline Cycles
+A neighborhood repair shop for everyday riders.
+Repairs | Bring in your bike for a tune-up, a flat fix, or a safety check.
+Workshop | Learn to change a tire and keep your bike running smoothly.
+Visit | Open Tuesday through Saturday.</textarea>
+            <label class="field-label" for="site-palette">Palette</label>
+            <select id="site-palette"><option value="ink">Ink</option><option value="paper">Paper</option><option value="forest">Forest</option></select>
+            <button class="button primary" id="build-site">Build site</button>
+          </form>
+          <div class="white-card builder-panel">
+            <div class="builder-preview-heading"><h2>Preview</h2><a id="site-download" class="button secondary hidden" download>Download ZIP</a></div>
+            <ol id="site-stages" class="site-stages" aria-label="Build stages">
+              <li data-site-stage="plan">Plan</li><li data-site-stage="build">Build</li><li data-site-stage="verify">Verify</li><li data-site-stage="deliver">Deliver</li>
+            </ol>
+            <p id="site-status" role="status" class="muted">Build a site to see the preview.</p>
+            <iframe id="site-preview" class="hidden" title="Generated website preview" sandbox></iframe>
+            <ul id="site-checks" class="site-checks hidden" aria-label="Passed checks"></ul>
+          </div>
+        </div>
+      </section>
+      <section id="view-workspace" class="view" aria-labelledby="workspace-title">
+        <div class="page-heading"><div><div class="eyebrow">SOURCE INSPECTION <span>/</span> C & C++</div><h1 id="workspace-title">Review your code.</h1><p>Find the fault. See the evidence. Verify the fix.</p></div><button class="button secondary" id="new-review"><svg><use href="#i-plus"/></svg>New review</button></div>
+        <div class="workspace-toolbar"><div class="toolbar-label"><span class="language-mark">C</span><strong id="source-filename">auth_query.c</strong><span class="muted small">C / C++</span></div><div class="toolbar-actions"><label class="example-label" for="example-select">Problem</label><select id="example-select" aria-label="Load a code example"><option value="">Choose a problem…</option></select><button class="button text-button" id="upload-button"><svg><use href="#i-upload"/></svg>Open file</button><input type="file" id="file-input" accept=".c,.h,.cpp,.cc,.txt" hidden></div></div>
+        <section id="problem-context" class="problem-context hidden" aria-labelledby="problem-title">
+          <div class="problem-heading"><h2 id="problem-title"></h2><div id="problem-tags"></div></div>
+          <p id="problem-summary"></p>
+          <details><summary>Repair approach</summary><p id="problem-approach"></p></details>
+        </section>
+        <div class="review-layout">
+          <div class="editor-column">
+            <div class="editor-card">
+              <div class="editor-tabs" role="tablist" aria-label="Code panels"><button role="tab" aria-selected="true" data-editor-tab="source" class="editor-tab active"><svg><use href="#i-code"/></svg>Source</button><button role="tab" aria-selected="false" data-editor-tab="tests" class="editor-tab">Tests<span class="tab-dot" id="tests-dot"></span></button><button role="tab" aria-selected="false" data-editor-tab="repair" class="editor-tab">Repaired code</button><button role="tab" aria-selected="false" data-editor-tab="diff" class="editor-tab">Diff<span class="count-badge" id="diff-count">0</span></button><button class="editor-copy" id="copy-code" aria-label="Copy current code"><svg><use href="#i-copy"/></svg></button></div>
+              <div class="editor-surface" id="source-panel"><div class="line-numbers" id="line-numbers" aria-hidden="true"></div><div class="code-stack"><pre class="editor-highlight" id="code-highlight" aria-hidden="true"></pre><textarea id="source-code" aria-label="C source code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div></div>
+              <div class="editor-surface hidden" id="tests-panel"><textarea id="test-code" aria-label="C acceptance tests containing main" spellcheck="false" wrap="off" placeholder="Add C acceptance tests containing main() and assertions. Tests are appended to your source when compiled."></textarea></div>
+              <div class="repair-panel hidden" id="repair-panel">
+                <div class="repair-toolbar"><span id="repair-origin">No repair yet</span><div class="repair-actions"><button id="copy-repair" class="quiet-link" disabled>Copy</button><button id="download-repair" class="quiet-link" disabled>Download .c</button><button id="use-repair-code" class="quiet-link" disabled>Use as source</button></div></div>
+                <p id="repair-explanation" class="repair-explanation hidden"></p>
+                <div id="repair-placeholder" class="diff-empty">Choose a practice problem and select Repair code, or use a local Ollama model to repair your own source.</div>
+                <pre id="repaired-code" class="repaired-code hidden" tabindex="0" aria-label="Repaired C code"></pre>
+              </div>
+              <div class="diff-panel hidden" id="diff-panel"><div class="diff-empty">Repair diffs appear here after a local AI repair changes the source.</div></div>
+              <div class="editor-status"><span><span class="status-dot"></span>UTF-8<span class="status-divider">|</span><span id="line-count">0 lines</span></span><span>Source files are never overwritten</span></div>
+            </div>
+            <div class="review-options"><div class="option-row"><label class="checkbox-label"><input type="checkbox" id="execute-tests">Run acceptance tests</label><button class="quiet-link" id="options-toggle" aria-expanded="false">Settings <span>⌄</span></button></div><div class="advanced-options hidden" id="advanced-options"><label>Repair model<input id="model-name" value="qwen2.5-coder:7b" autocomplete="off"></label><label>Repair attempts<select id="repair-attempts"><option value="1">1 attempt</option><option value="2" selected>2 attempts</option><option value="3">3 attempts</option></select></label><label class="checkbox-label"><input id="retry-detector" type="checkbox" checked>Retry repairs on detector warnings</label><label>Caller context (optional)<textarea id="caller-code" rows="4" spellcheck="false" placeholder="C source linked during acceptance tests and supplied to the repair model"></textarea></label><p id="ollama-note">Local AI repairs require an installed Ollama model.</p></div><label class="checkbox-label trust-option hidden" id="trust-option"><input type="checkbox" id="trusted-code">I trust this code and its tests to execute on my machine.</label></div>
+            <div class="run-bar"><label class="detector-control">Detection mode<select id="detector-mode"><option value="rules">Rules · fast & offline</option><option value="hybrid">Hybrid · CodeBERT + rules</option><option value="neural">Neural · CodeBERT LoRA</option><option value="neural_full">Neural · retrained CodeBERT (512 tokens)</option></select></label><span class="keyboard-hint"><kbd>Ctrl</kbd><kbd>↵</kbd></span><button class="button secondary" id="run-repair">Repair code</button><button class="button primary" id="run-review">Review code</button></div>
+            <section class="mini-workflow" aria-label="Review workflow"><div class="workflow-caption"><strong>Review workflow</strong><span id="workflow-current" role="status">Ready to run</span></div><div class="graph-track compact" id="mini-graph-track"></div></section><div class="activity-strip"><svg><use href="#i-flow"/></svg><span>Powered by <strong>LangGraph</strong></span><span class="mini-divider"></span><span id="graph-version">Checking runtime…</span><a href="#workflow">View workflow</a></div>
+          </div>
+          <aside class="results-card" aria-labelledby="report-heading"><div class="panel-heading"><h2 id="report-heading">Inspection log</h2><span class="pill neutral" id="review-state">Not run</span></div><div class="result-body" id="review-results" aria-live="polite"><div class="report-empty"><div class="empty-emblem" aria-hidden="true"><svg><use href="#i-search"/></svg></div><div class="section-label">AWAITING INSPECTION</div><h3>The evidence<br>starts here.</h3><p>Run a review to inspect potential defects, compiler output, and test results.</p><div class="empty-checks"><span>Line-level findings</span><span>Execution evidence</span><span>Repair history</span></div></div></div><div class="report-footer"><span class="small muted">No findings does not mean no defects.</span><button class="quiet-link" id="export-report" disabled><svg><use href="#i-down"/></svg>Export JSON</button></div></aside>
+        </div>
+
+      </section>
+
+      <section id="view-workflow" class="view" aria-labelledby="workflow-title"><div class="page-heading"><div><div class="eyebrow">ORCHESTRATION</div><h1 id="workflow-title">Workflow execution.</h1><p>Inspect the real graph and run a bounded teaching scenario.</p></div><span class="pill green" id="workflow-backend">Checking framework</span></div><div class="graph-card"><div class="section-label">OFFICIAL LANGGRAPH · STATEFUL EXECUTION</div><p class="workflow-description">Stages light up in execution order. Repeated stages show repair checks.</p><div class="graph-track" id="graph-track"></div><div class="graph-return">Repair and verify again<span>Inspect rebuilds repaired source; teaching scenarios write it in Refine.</span></div></div><div class="workflow-grid"><div class="white-card"><div class="panel-heading"><h2>Run a scenario</h2><span class="pill neutral">Teaching fixtures</span></div><div class="card-padding"><label class="field-label" for="scenario-select">Scenario</label><select id="scenario-select"><option value="auth_query">Authentication query</option><option value="packet_alloc">Packet allocation</option><option value="device_session">Device session</option></select><p class="muted">These practice scenarios use stored examples and stored repairs. Your own code uses the separate review workflow.</p><button class="button primary" id="run-scenario">Run workflow</button></div></div><div class="white-card"><div class="panel-heading"><h2>Execution trace</h2><span class="pill neutral" id="trace-state">Waiting</span></div><div id="execution-trace" class="card-padding"><p class="muted">Run a scenario or review your code to inspect the actual sequence of nodes.</p></div></div></div></section>
+
+      <section id="view-knowledge" class="view" aria-labelledby="knowledge-title"><div class="page-heading"><div><div class="eyebrow">REFERENCE LIBRARY</div><h1 id="knowledge-title">Secure coding knowledge.</h1><p>Search local secure-coding rules and implementation patterns.</p></div><span class="pill neutral">Local knowledge base</span></div><form id="knowledge-form" class="knowledge-search"><svg><use href="#i-search"/></svg><input id="knowledge-query" aria-label="Search coding knowledge" placeholder="Try “prevent integer overflow in memory allocation”…" required><button class="button primary" type="submit">Search</button></form><div class="suggestions"><span>TRY A SEARCH</span><button data-query="Prevent buffer overflow when copying C strings">Buffer bounds</button><button data-query="Guard integer multiplication overflow before malloc">Allocation overflow</button><button data-query="Parameterized queries prevent SQL injection">SQL injection</button></div><div id="knowledge-results" class="knowledge-grid"><div class="knowledge-intro"><svg><use href="#i-book"/></svg><h2>The reason behind the recommendation.</h2><p>Results include a coding rule, a vulnerable pattern, and a safer approach. Similarity is a retrieval score, not confidence that code is secure.</p></div></div></section>
+
+      <section id="view-evaluations" class="view" aria-labelledby="evaluations-title"><div class="page-heading"><div><div class="eyebrow">MEASURED PERFORMANCE</div><h1 id="evaluations-title">Model evaluation.</h1><p>Saved evaluation results, with the tradeoffs left visible.</p></div><span class="pill neutral">Saved experiments</span></div><div id="evaluation-content"><p class="muted">Loading saved reports…</p></div></section>
+
+      <section id="view-guide" class="view" aria-labelledby="guide-title"><div class="page-heading"><div><div class="eyebrow">DOCUMENTATION</div><h1 id="guide-title">Documentation.</h1><p>A short guide to the workspace and the code behind it.</p></div><a class="button secondary" href="/docs/STUDIO_GUIDE.md" target="_blank" rel="noopener">Full guide</a></div><div class="guide-intro white-card"><div><h2>Open source. Review evidence. Verify changes.</h2><p>Open a C file or sample. Choose a detector and run a review. Add your own acceptance tests to check behavior. Use Repair code for a bundled reference solution. For your own or edited code, start a local Ollama coding model first.</p><p class="muted">This is a local C review tool. It does not claim to debug every language or prove a program has no vulnerabilities.</p></div></div><div id="module-guide" class="module-grid"></div><div class="guide-links"><a href="/docs/UPGRADE_GUIDE.md" target="_blank" rel="noopener">Detailed upgrade guide</a><a href="/docs/UPGRADE_RESULTS.md" target="_blank" rel="noopener">Measured results & limits</a></div></section>
+    </main>
+    <footer class="app-footer"><span>AUTONOMOUS WEB<span class="footer-dot">·</span>LOCAL BUILD STUDIO</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

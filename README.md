@@ -1,0 +1,25 @@
+# Autonomous Web
+
+Autonomous Web Studio is a local workbench for building site previews and reviewing C and C++ code. It includes secure coding examples, a searchable knowledge base, and a LangGraph workflow for reviewing and repairing C code.
+
+## Run locally
+
+From the project directory, install the core Python dependency and start Studio.
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/run_studio.py
+```
+
+Open `http://127.0.0.1:8080` if the browser does not open automatically. C compilation and executable C tests require `gcc` or `clang` on `PATH`. Some examples also require SQLite development headers and libraries. Only execute code you trust.
+
+The rules-based review uses the core install. Model-assisted review and repair can use separately installed CodeBERT checkpoints and a local Ollama model, respectively. Datasets, model weights, experiment reports, and generated review files are kept locally.
+
+## Project layout
+
+- `ui/` contains the Studio interface.
+- `ai/agent/` contains the graph, review workflow, and site builder.
+- `ai/defect/` contains defect detection, training, and evaluation code.
+- `ai/rag/` contains the secure coding knowledge base and retrieval code.
+- `scripts/` contains the local server and research utilities.
+- `tests/` contains the project's tests.
