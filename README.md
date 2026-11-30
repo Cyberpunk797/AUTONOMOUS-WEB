@@ -28,7 +28,7 @@ Choose a model in the Studio **Detection mode** menu:
 - **Hybrid** or **Neural · CodeBERT LoRA** uses the project's trained adapter included in this repository. Download Microsoft's base CodeBERT weights once into the Hugging Face cache. Scoring runs locally after that. [Base model files](https://huggingface.co/microsoft/codebert-base/tree/3b0952feddeffad0063f274080e3c23d75e7eb39)
 
   ```sh
-  hf download microsoft/codebert-base config.json pytorch_model.bin --revision 3b0952feddeffad0063f274080e3c23d75e7eb39
+  hf download microsoft/codebert-base config.json pytorch_model.bin
   ```
 
 - **Neural · retrained CodeBERT (512 tokens)** loads the complete trained model. Download `codebert-full-v1.zip` from the [CodeBERT checkpoints release](https://github.com/Cyberpunk797/AUTONOMOUS-WEB/releases/tag/codebert-models-v1) and extract its contents into `.artifacts/codebert_accuracy_full/` in the project directory. Confirm that `model.safetensors` is directly inside that directory, alongside `config.json`, `tokenizer.json`, and `tokenizer_config.json`. This model runs without a separate base model download.
