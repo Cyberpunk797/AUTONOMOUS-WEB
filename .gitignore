@@ -37,6 +37,7 @@ checkpoints/
 *.safetensors
 ai/defect/model/adapter/*.bin
 ai/defect/model/adapter/*.safetensors
+!/ai/defect/model/adapter/adapter_model.safetensors
 
 # Logs & Temporary Files
 logs/
