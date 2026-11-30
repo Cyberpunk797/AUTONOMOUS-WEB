@@ -1,6 +1,6 @@
 # Autonomous Web
 
-Autonomous Web Studio is a local workbench for building site previews and reviewing C and C++ code. It includes secure coding examples, a searchable knowledge base, and a LangGraph workflow for reviewing and repairing C code.
+Autonomous Web Studio is a local workbench for building site previews(INITIAL SKELETON) and reviewing C and C++ code. It includes secure coding examples, a searchable knowledge base, and a LangGraph workflow for reviewing and repairing C code.
 
 ## Run locally
 
